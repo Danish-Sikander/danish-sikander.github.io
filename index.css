@@ -1,0 +1,41 @@
+.why-hire {
+    padding: 40px;
+    background: rgba(22, 27, 34, 0.75);
+    border-radius: 20px;
+    border: 1px solid rgba(0, 255, 204, 0.1);
+}
+
+.why-hire-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+}
+
+.why-hire-list li {
+    background: rgba(0, 255, 204, 0.08);
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-left: 4px solid #00ffcc;
+    border-radius: 8px;
+}
+
+.lab {
+    padding: 40px;
+    background: rgba(22, 27, 34, 0.75);
+    border-radius: 20px;
+    border: 1px solid rgba(0, 255, 204, 0.1);
+}
+
+.lab ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+}
+
+.lab ul li {
+    background: rgba(0, 255, 204, 0.08);
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-left: 4px solid #00ffcc;
+    border-radius: 8px;
+}
