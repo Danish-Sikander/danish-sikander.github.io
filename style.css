@@ -199,3 +199,12 @@ button:hover:not(:disabled){transform:translateY(-2px)}
 }
 @media print{.resume h2:nth-of-type(3){break-before:page}}
 [data-tree]{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}[data-tree] button{margin:10px 10px 0 0}
+
+/* Recruiter overview and accessible interaction refinements */
+.recruiter{margin-top:24px;padding:18px 20px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--card);font-size:.94rem}
+.recruiter ul{margin:8px 0 12px;padding-left:1.2em}
+.recruiter a{font-weight:650}
+#work>p:not(.label){margin-bottom:20px;max-width:76ch}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline-offset:3px}
+@media(max-width:480px){.controls{flex-wrap:wrap}.controls select{flex:1 1 100%}.rail button{min-width:0}.recruiter{padding:14px}}
+@media print{.resume h2:nth-of-type(3){break-before:auto}.resume h2,.resume h3{break-after:avoid}.resume li{break-inside:avoid}.resume main{font-size:10.5pt;line-height:1.25}.resume h2{font-size:13pt;margin:8pt 0 3pt}.resume h3{font-size:11pt;margin:4pt 0 1pt}}
