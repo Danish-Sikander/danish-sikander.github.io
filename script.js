@@ -6,7 +6,12 @@ function setTheme(light) {
   theme.setAttribute('aria-label', theme.title);
 }
 theme.hidden = false;
-theme.addEventListener('click', () => setTheme(!document.documentElement.classList.contains('light')));
+try { setTheme(localStorage.getItem('portfolio-theme') === 'light'); } catch {}
+theme.addEventListener('click', () => {
+  const light = !document.documentElement.classList.contains('light');
+  setTheme(light);
+  try { localStorage.setItem('portfolio-theme', light ? 'light' : 'dark'); } catch {}
+});
 const $ = (q,root=document)=>root.querySelector(q)
 const paths=[
 'M3 4h18v13H3z M12 17v4 M7 21h10 M6 8l3 3-3 3 M12 14h4',
@@ -86,7 +91,7 @@ function run(active){
    if(next){project($('.projects',stage),+next.dataset.project);return}
   }
   show(current+1)
- },current===3?9500:18000)
+ },current===3?20000:30000)
  play.textContent=timer?'Pause':'Resume'
 }
 function show(i){
@@ -100,7 +105,8 @@ function show(i){
  scene=chapters[i].cloneNode(true)
  scene.removeAttribute('id')
  scene.querySelector('#launch')?.remove()
- scene.querySelector('.actions a[href="#work"]')?.parentElement.remove()
+ scene.querySelector('.actions a[href="#work"]')?.addEventListener('click', e=>{e.preventDefault();show(3)})
+ scene.querySelector('.actions a[href="#contact"]')?.addEventListener('click', e=>{e.preventDefault();show(6)})
  scene.querySelectorAll('details').forEach(d=>d.open=true)
  if(i===3)project($('.projects',scene),0)
  stage.replaceChildren(scene)
@@ -123,7 +129,7 @@ play.onclick=()=>run(!timer)
 stage.tabIndex=0
 for(const event of ['click','wheel','touchstart','focusin'])stage.addEventListener(event,()=>run(false),{passive:true})
 tour.onkeydown=e=>{
- if(e.target===select)return
+ if(e.target.closest('select,button,a,input,textarea,summary'))return
  if(e.key==='ArrowRight')$('#next').click()
  if(e.key==='ArrowLeft')$('#prev').click()
  if(e.key===' '&&e.target===stage){e.preventDefault();play.click()}
