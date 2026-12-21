@@ -52,6 +52,7 @@ function project(root,i){
  if(trees[i]){
   const box=document.createElement("div")
   box.dataset.tree=i
+  box.setAttribute('aria-live','polite')
   $(".case>div",root).append(box)
   branch(box,0)
  }
@@ -91,7 +92,7 @@ function run(active){
    if(next){project($('.projects',stage),+next.dataset.project);return}
   }
   show(current+1)
- },current===3?20000:30000)
+ },current===3?14000:16000)
  play.textContent=timer?'Pause':'Resume'
 }
 function show(i){
@@ -104,12 +105,18 @@ function show(i){
  play.hidden=i===6
  scene=chapters[i].cloneNode(true)
  scene.removeAttribute('id')
+ const desk=scene.querySelector('.desk')
+ if(desk){
+  desk.removeAttribute('id')
+  scene.querySelector('a[href="#challenge"]').onclick=e=>{e.preventDefault();run(false);desk.querySelector('button')?.focus();desk.scrollIntoView({block:'start'})}
+ }
  scene.querySelector('#launch')?.remove()
  scene.querySelector('.actions a[href="#work"]')?.addEventListener('click', e=>{e.preventDefault();show(3)})
  scene.querySelector('.actions a[href="#contact"]')?.addEventListener('click', e=>{e.preventDefault();show(6)})
  scene.querySelectorAll('details').forEach(d=>d.open=true)
  if(i===3)project($('.projects',scene),0)
  stage.replaceChildren(scene)
+ if(motion.matches)scene.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'})
  stage.scrollTop=0
  stage.setAttribute('aria-label',select.value+' '+select.selectedOptions[0].text)
  run(active&&i<6)
@@ -148,6 +155,24 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
 }),{rootMargin:'-12% 0px -35%'})
 chapters.forEach(s=>observer.observe(s))
 const trees={
+ 1:[
+ ['A laptop has no internet. Can other devices browse on the same Wi-Fi?', 'Yes',1,'No',2],
+ ['Does ipconfig show a 169.254.x.x address?', 'Yes',3,'No',4],
+ ['Compare a wired device with Wi-Fi. If both fail, check the router’s connection status and any provider outage before changing settings.'],
+ ['The laptop may have missed its DHCP lease. Reconnect to the correct network and check for a valid address and default gateway. Then retry the site.'],
+ ['Check gateway reachability and use nslookup to test name resolution. Compare the result with a working device.']],
+ 3:[
+ ['A PC shows a blank screen after a RAM upgrade. Can you see the firmware setup screen?', 'Yes',1,'No',2],
+ ['Does firmware report the expected amount of memory?', 'Yes',3,'No',4],
+ ['Check monitor input and cable, then check the motherboard diagnostic indicators. Power off and unplug before handling components.'],
+ ['Check the boot device and record any startup error. Once Windows loads, run a memory diagnostic and verify stability.'],
+ ['Power off and unplug. Check the manual for compatible modules and slot order before reseating the memory. Recheck the total in firmware.']],
+ 4:[
+ ['A new virtual machine cannot get online. Can the host browse?', 'Yes',1,'No',2],
+ ['Is the virtual adapter enabled and connected to NAT?', 'Yes',3,'No',4],
+ ['Resolve the host connection first, then repeat the same test inside the guest.'],
+ ['Check the guest IP address, gateway and DNS. Compare access by address and hostname to isolate a name resolution issue.'],
+ ['If internet access is intended, shut down the guest and enable NAT with the virtual cable connected. Restart and verify connectivity. Keep isolated labs offline.']],
  0:[
  ['Windows will not start. Does firmware detect the drive?', 'Yes',1,'No',2],
  ['Does Windows begin loading?', 'Yes',3,'No',4],
@@ -165,7 +190,7 @@ const trees={
 }
 function branch(box,index){
  const [question,a,x,b,y]=trees[box.dataset.tree][index]
- box.innerHTML='<p>'+question+'</p>'
+ box.innerHTML='<p class="label">Practice scenario</p><p>'+question+'</p>'
  for(const [label,target] of a?[[a,x],[b,y]]:[['Try again',0]]){
   const button=document.createElement('button')
   button.textContent=label
